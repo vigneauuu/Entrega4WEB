@@ -6,9 +6,9 @@ document.addEventListener('DOMContentLoaded', () => {
       registerForm.addEventListener('submit', async (e) => {
         e.preventDefault(); // para que no recargue la pagina cuando le des submit
   
-        const name = document.getElementById('name').value;
-        const email = document.getElementById('email').value;
-        const password = document.getElementById('password').value;
+        const name = registerForm.elements.namedItem('name').value;
+        const email = registerForm.elements.namedItem('email').value;
+        const password = registerForm.elements.namedItem('password').value;
   
         try {
           const response = await fetch('http://localhost:3001/api/signup', {
@@ -44,8 +44,8 @@ document.addEventListener('DOMContentLoaded', () => {
       loginForm.addEventListener('submit', async (e) => {
         e.preventDefault(); // lo mismo, evitamos que recargue la pagina
   
-        const email = document.getElementById('email').value;
-        const password = document.getElementById('password').value;
+        const email = loginForm.elements.namedItem('email').value;
+        const password = loginForm.elements.namedItem('password').value;
   
         try {
           const response = await fetch('http://localhost:3001/api/login', {
